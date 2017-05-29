@@ -55,7 +55,7 @@ Session API.
 ```json
 {
   "message": "Customer session successfully created.",
-  "id": "7ae3bc78-871d-46a2-9618-1e57f7d38d1e"
+  "customer_uuid": "7ae3bc78-871d-46a2-9618-1e57f7d38d1e"
 }
 ```
 
