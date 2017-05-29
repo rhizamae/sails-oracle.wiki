@@ -29,7 +29,7 @@ Session API.
 | **POST**  | [`:version/tokens/validate`](#validatetoken) |Validate token. |
 
 
-###`POST` <a name="createsession"></a> /:version/sessions
+### `POST` <a name="createsession"></a> /:version/sessions
  * Generate session
 
 #### Request Parameters
@@ -59,7 +59,7 @@ Session API.
 }
 ```
 
-###`GET` <a name="getsession"></a> /:version/sessions/:customer_uuid
+### `GET` <a name="getsession"></a> /:version/sessions/:customer_uuid
  * Retrieve session details
 
 #### Request Parameters
@@ -87,7 +87,7 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 }
 ```
 
-###`DELETE` <a name="deletesession"></a> /:version/sessions/:customer_uuid
+### `DELETE` <a name="deletesession"></a> /:version/sessions/:customer_uuid
  * Delete session
 
 #### Request Parameters
@@ -114,7 +114,7 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 }
 ```
 
-###`POST` <a name="createtoken"></a> /:version/tokens
+### `POST` <a name="createtoken"></a> /:version/tokens
  * Generate token
 
 #### Request Parameters
@@ -147,7 +147,7 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 }
 ```
 
-###`POST` <a name="validatetoken"></a> /:version/sessions
+### `POST` <a name="validatetoken"></a> /:version/sessions
  * Validate token
 
 #### Request Parameters
