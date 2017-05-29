@@ -49,7 +49,7 @@ Session API.
 | Status Code | Response | Description |
 |-------------|----------|-------------|
 | `200` | [See sample response](#s-createsession) |Success |
-| `401` | [**code** : -1 <br> **spiel** : *paramater error spiels* ](#sampleerror) | Missing/invalid parameters e.g. invalid mobile number. |
+| `401` | [**code** : -1 <br> **message** : *paramater error spiels* ](#sampleerror) | Missing/invalid parameters. |
 
 #### <a name="s-createsession"></a> Sample Response
 ```json
@@ -77,7 +77,7 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 | Status Code | Response | Description |
 |-------------|----------|-------------|
 | `200` | [See sample response](#s-getsession) |Success |
-
+| `401` | [**code** : -6 <br> **message** : *No existing session for this user.* ](#sampleerror) | Not authorized. |
 
 #### <a name="s-getsession"></a> Sample Response
 ```json
@@ -105,7 +105,6 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 | Status Code | Response | Description |
 |-------------|----------|-------------|
 | `200` | [See sample response](#s-deletesession) |Success |
-
 
 #### <a name="s-deletesession"></a> Sample Response
 ```json
@@ -138,7 +137,9 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 | Status Code | Response | Description |
 |-------------|----------|-------------|
 | `200` | [See sample response](#s-createtoken) |Success |
-| `401` | [**code** : -1 <br> **spiel** : *paramater error spiels* ](#sampleerror) | Missing/invalid parameters e.g. invalid mobile number. |
+| `400` | [**code** : -1 <br> **message** : *paramater error spiels* ](#sampleerror) | Missing/invalid parameters. |
+| `401` | [**code** : -6 <br> **message** : *No existing session for this user.* ](#sampleerror) | Not authorized. |
+
 
 #### <a name="s-createtoken"></a> Sample Response
 ```json
@@ -147,7 +148,7 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 }
 ```
 
-### `POST` <a name="validatetoken"></a> /:version/sessions
+### `POST` <a name="validatetoken"></a> /:version/tokens/validate
  * Validate token
 
 #### Request Parameters
@@ -167,15 +168,16 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 | Status Code | Response | Description |
 |-------------|----------|-------------|
 | `200` | [See sample response](#s-validatetoken) |Success |
-| `401` | [**code** : -1 <br> **spiel** : *paramater error spiels* ](#sampleerror) | Missing/invalid parameters e.g. invalid mobile number. |
+| `400` | [**code** : -1 <br> **message** : *Missing/invalid parameters.* ](#sampleerror) | Missing/invalid parameters. |
+| `401` | [**code** : -4 <br> **message** : *Not authorized. Malformed token.* ](#sampleerror) | Not authorized. |
+| `401` | [**code** : -5 <br> **message** : *Not authorized. Token already expired.* ](#sampleerror) | Not authorized. |
+| `401` | [**code** : -6 <br> **message** : *No existing session for this user.* ](#sampleerror) | Not authorized. |
 
 #### <a name="s-validatetoken"></a> Sample Response
 ```json
 {
   "protected_value": "123456789012",
-  "customer_uuid": "2751a1d8-2b9b-4a6e-911b-f3b9d0ae2b23",
-  "created_at": "Mon May 29 2017 17:31:12 GMT+0800 (HKT)",
-  "uuid": "67fa28ec-b57c-4da3-b9ab-2aefc7b355da"
+  "created_at": "Mon May 29 2017 17:31:12 GMT+0800 (HKT)"
 }
 ```
 
@@ -188,6 +190,9 @@ http://localhost:8084/v1/sessions/72aeb1b8-656b-4088-b32d-cff526e7ce7b
 |  400 |-1|Missing/invalid parameters.|
 |  500 |-2|Internal server error.|
 |  404 |-3|Not found.|
+|  401 |-4|Not authorized. Malformed token.|
+|  401 |-5|Not authorized. Token already expired.|
+|  401 |-6|No existing session for this user.|
 
 #### <a name="sampleerror"></a> Sample Error Response
 ```json
